@@ -4,6 +4,11 @@ import { useNavigate } from "react-router-dom";
 import "./Footer.css";
 
 import FooterLeaves from "../../images/opt/footer-leaves.webp";
+import gmpLogo from "../../images/certs/gmp.webp";
+import ayushFedLogo from "../../images/certs/ayush-federation.webp";
+import ayushLogo from "../../images/certs/ayush.webp";
+import kvibLogo from "../../images/certs/kvib.webp";
+import isoLogo from "../../images/certs/iso.webp";
 
 
 /* =========================================================
@@ -404,6 +409,29 @@ const Footer = () => {
               />
             </a>
 
+          </div>
+
+
+          {/* =================================================
+              CERTIFICATIONS
+          ================================================== */}
+
+          <div className="footer-certs" aria-label="Certifications and recognitions">
+            <span className="footer-cert">
+              <img src={gmpLogo} alt="GMP certified" loading="lazy" />
+            </span>
+            <span className="footer-cert">
+              <img src={ayushFedLogo} alt="Member, AYUSH Federation of India – Karnataka" loading="lazy" />
+            </span>
+            <span className="footer-cert">
+              <img src={ayushLogo} alt="Department of AYUSH, Ministry of Health & Family Welfare, Government of India" loading="lazy" />
+            </span>
+            <span className="footer-cert">
+              <img src={kvibLogo} alt="Karnataka State Khadi and Village Industries Board" loading="lazy" />
+            </span>
+            <span className="footer-cert">
+              <img src={isoLogo} alt="ISO 9001:2008 certified company" loading="lazy" />
+            </span>
           </div>
 
         </div>
