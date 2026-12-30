@@ -33,10 +33,10 @@ const BRAND = "Anchan Ayurveda, Padubidri";
 // title (≈ 50–60 chars) and description (≈ 140–160 chars) for each page
 export const PAGES = {
   "/": {
-    title: `${BRAND} | Anchan Ayurvedic Industries – Ayurvedic Medicines`,
+    title: `Anchan Ayurvedic Industries | ${BRAND} – Official Website`,
     description:
-      "Anchan Ayurvedic Industries, Padubidri (Udupi) – GMP-certified maker of classical Ayurvedic medicines: arishtas, asavas, tailas, lehyas & churnas. Clinic of Dr. N. T. Anchan.",
-    heading: "Anchan Ayurveda, Padubidri – Anchan Ayurvedic Industries",
+      "Official website of Anchan Ayurvedic Industries (Anchan Ayurveda), Padubidri, Udupi – GMP-certified maker of classical Ayurvedic medicines. Clinic of Dr. N. T. Anchan.",
+    heading: "Anchan Ayurvedic Industries – Anchan Ayurveda, Padubidri",
   },
   "/about": {
     title: `About Us | ${BRAND}`,
