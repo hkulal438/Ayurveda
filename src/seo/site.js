@@ -96,7 +96,7 @@ export function businessSchema() {
         // the same business's other official pages — helps Google connect them
         sameAs: [
           "https://www.indiamart.com/anchan-ayurvedic/",
-          "https://anchan-shop.vercel.app/",
+          "https://shop.anchanayurveda.com/",
         ],
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}${b.logo}`,
@@ -123,7 +123,7 @@ export function businessSchema() {
         "@id": `${SITE_URL}/#website`,
         url: `${SITE_URL}/`,
         name: "Anchan Ayurveda",
-        alternateName: b.name,
+        alternateName: [b.name, "anchanayurveda.com"],
         publisher: { "@id": `${SITE_URL}/#business` },
         inLanguage: "en-IN",
       },
