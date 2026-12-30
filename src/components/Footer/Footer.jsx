@@ -279,6 +279,8 @@ const products = [
    FOOTER COMPONENT
 ========================================================= */
 
+const SHOW_SOCIAL = false;
+
 const Footer = () => {
 
   const navigate = useNavigate();
@@ -352,6 +354,8 @@ const Footer = () => {
               SOCIAL MEDIA
           ================================================== */}
 
+          {/* Hidden until the real account links are ready: set SHOW_SOCIAL to true */}
+          {SHOW_SOCIAL && (
           <div
             className="footer-social"
             aria-label="Social media links"
@@ -409,6 +413,7 @@ const Footer = () => {
             </a>
 
           </div>
+          )}
 
 
           {/* =================================================
