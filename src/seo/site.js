@@ -5,6 +5,8 @@
 // (writes a ready-made HTML file per page at build time).
 // =========================================================
 
+import { FAQ } from "./faq.js";
+
 // Change this if the site goes live on a different address
 export const SITE_URL = "https://www.anchanayurveda.com";
 
@@ -13,7 +15,7 @@ export const BUSINESS = {
   alternateName: ["Anchan Ayurveda", "Anchan Ayurveda Padubidri", "Anchan Clinic Padubidri"],
   founder: "Dr. Narayana T. Anchan",
   foundingDate: "1991",
-  phone: "+91-820-2555161",
+  phone: "+91-820-2555461",
   mobile: "+91-9448445440",
   street: "Anchan Clinic, Arjuna Complex, Dhanvantari Road, NH 66",
   locality: "Padubidri",
@@ -33,7 +35,7 @@ const BRAND = "Anchan Ayurveda, Padubidri";
 // title (≈ 50–60 chars) and description (≈ 140–160 chars) for each page
 export const PAGES = {
   "/": {
-    title: `Anchan Ayurvedic Industries | ${BRAND} – Official Website`,
+    title: `Anchan Ayurvedic Industries | ${BRAND}`,
     description:
       "Official website of Anchan Ayurvedic Industries (Anchan Ayurveda), Padubidri, Udupi – GMP-certified maker of classical Ayurvedic medicines. Clinic of Dr. N. T. Anchan.",
     heading: "Anchan Ayurvedic Industries – Anchan Ayurveda, Padubidri",
@@ -71,7 +73,7 @@ export const PAGES = {
   "/contact": {
     title: `Contact Us | Anchan Ayurveda, Padubidri, Udupi`,
     description:
-      "Contact Anchan Ayurvedic Industries & Anchan Clinic, Arjuna Complex, Dhanvantari Road, NH 66, Padubidri, Karnataka 574111. Call 0820 255 5161 or +91 94484 45440.",
+      "Contact Anchan Ayurvedic Industries & Anchan Clinic, Arjuna Complex, Dhanvantari Road, NH 66, Padubidri, Karnataka 574111. Call 0820 255 5461 or +91 94484 45440.",
     heading: "Contact Anchan Ayurveda, Padubidri",
   },
 };
@@ -149,6 +151,16 @@ export function businessSchema() {
   };
 }
 
+const faqSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+});
+
 // ---------------------------------------------------------
 // <head> tags for one page (used at build time for each page)
 // ---------------------------------------------------------
@@ -176,6 +188,8 @@ export function headHtml(path) {
     `<meta name="twitter:title" content="${esc(p.title)}" />`,
     `<meta name="twitter:description" content="${esc(p.description)}" />`,
     `<meta name="twitter:image" content="${img}" />`,
+    // common questions, shown on the home page
+    ...(path === "/" ? [`<script type="application/ld+json">${JSON.stringify(faqSchema())}</script>`] : []),
   ].join("\n    ");
 }
 
@@ -189,7 +203,7 @@ export function noscriptHtml(path) {
   return [
     `<h1>${esc(p.heading)}</h1>`,
     `<p>${esc(p.description)}</p>`,
-    `<p>${esc(b.name)}, ${esc(b.street)}, ${b.locality}, ${b.district}, ${b.region} ${b.postalCode}. Phone: 0820 255 5161, +91 94484 45440.</p>`,
+    `<p>${esc(b.name)}, ${esc(b.street)}, ${b.locality}, ${b.district}, ${b.region} ${b.postalCode}. Phone: 0820 255 5461, +91 94484 45440.</p>`,
     `<p>${links}</p>`,
   ].join("\n      ");
 }

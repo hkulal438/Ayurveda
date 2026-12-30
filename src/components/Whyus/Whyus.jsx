@@ -4,27 +4,27 @@ import "./Whyus.css";
 
 const ayurvedicImages = {
   center:
-    "https://images.pexels.com/photos/256318/pexels-photo-256318.jpeg",
+    "https://images.pexels.com/photos/256318/pexels-photo-256318.jpeg?auto=compress&cs=tinysrgb&w=900",
 
   topLeft:
-    "https://images.pexels.com/photos/30089164/pexels-photo-30089164.jpeg",
+    "https://images.pexels.com/photos/30089164/pexels-photo-30089164.jpeg?auto=compress&cs=tinysrgb&w=900",
 
   topRight:
-    "https://images.pexels.com/photos/4871301/pexels-photo-4871301.jpeg",
+    "https://images.pexels.com/photos/4871301/pexels-photo-4871301.jpeg?auto=compress&cs=tinysrgb&w=900",
 
   bottomLeft:
-    "https://images.pexels.com/photos/7615457/pexels-photo-7615457.jpeg",
+    "https://images.pexels.com/photos/7615457/pexels-photo-7615457.jpeg?auto=compress&cs=tinysrgb&w=900",
 
   bottomRight:
-    "https://images.pexels.com/photos/5480150/pexels-photo-5480150.jpeg",
+    "https://images.pexels.com/photos/5480150/pexels-photo-5480150.jpeg?auto=compress&cs=tinysrgb&w=900",
 
   bottomCenter:
-    "https://images.pexels.com/photos/29387141/pexels-photo-29387141.jpeg",
+    "https://images.pexels.com/photos/29387141/pexels-photo-29387141.jpeg?auto=compress&cs=tinysrgb&w=900",
 };
 
 // image behind the "Begin Your Journey" card
 const images = {
-  cta: "https://images.pexels.com/photos/7615457/pexels-photo-7615457.jpeg",
+  cta: "https://images.pexels.com/photos/7615457/pexels-photo-7615457.jpeg?auto=compress&cs=tinysrgb&w=900",
 };
 
 const principles = [

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { shopProductUrl } from "../../config/shop.js";
 import "./Product.css";
 
 // =====================================================
@@ -29,76 +30,91 @@ import ashtangaImage from "../../images/opt/astanga-doopa.webp";
 const productList = [
   {
     name: "Manasa",
+    shopId: "manasa",
     category: "Brain and nerve tonic — helps with sleeplessness, high blood pressure and stress-related conditions, and improves memory.",
     image: manasaImage,
   },
   {
     name: "Madhuna",
+    shopId: "madhuna",
     category: "Oral herbal powder for diabetes — for insulin-dependent and non-insulin-dependent diabetes and its related conditions.",
     image: madhunaImage,
   },
   {
     name: "Madiphala Rasayana",
+    shopId: "madiphala-rasayana",
     category: "Relieves indigestion, abdominal pain and burning, nausea and vomiting — including morning sickness.",
     image: madhiphalaImage,
   },
   {
     name: "Shwasari",
+    shopId: "shwasari-syrup",
     category: "For cough and breathing difficulty — in bronchitis, bronchial asthma, COPD and eosinophilia.",
     image: shwasariImage,
   },
   {
     name: "Nirvedan Oil",
+    shopId: "nirvedan-novina-taila",
     category: "Pain-relieving oil for arthritis joint pain and nerve pain from the lower back or neck.",
     image: nirvedhanImage,
   },
   {
     name: "Rumovin Liniment",
+    shopId: "rumovin-liniment",
     category: "Pain-relieving liniment for arthritis joint pain and nerve pain from the lower back or neck.",
     image: rumovinImage,
   },
   {
     name: "Chyavanaprasha Leha",
+    shopId: "chyavanaprasha-leha",
     category: "Classical rejuvenator for cough, asthma and bronchitis — improves appetite and digestion, and supports the heart, kidneys and memory.",
     image: chyawanprashImage,
   },
   {
     name: "Pusti",
+    shopId: "pusti-syrup",
     category: "Nutritive tonic for all ages — for general weakness, poor appetite, weight loss and anaemia.",
     image: pustiImage,
   },
   {
     name: "Bhringamalakadi Taila",
+    shopId: "bhringamalaka-taila",
     category: "Hair oil that promotes hair growth and helps prevent hair fall, dandruff and premature greying; also good for eyes, hearing and teeth.",
     image: bhringamalakadiImage,
   },
   {
     name: "Aloe Vera Gel",
+    shopId: "aloe-gel",
     category: "For dry skin, acne, facial pigmentation, burn wounds and other skin problems.",
     image: aloeVeraGelImage,
   },
   {
     name: "Kumari Shampoo",
+    shopId: "kumari-shampoo",
     category: "Herbal shampoo that promotes hair growth and helps prevent hair fall, dandruff and premature greying.",
     image: kumariImage,
   },
   {
     name: "Balagraha Taila",
+    shopId: "balagraha-taila",
     category: "Traditional oil for children, used in Balagraha (Grahadosha) conditions.",
     image: balagrahaImage,
   },
   {
     name: "Bananthi Taila",
+    shopId: "bananthi-taila",
     category: "Post-delivery bath oil for new mothers — helps reduce stretch marks and restores strength.",
     image: bananthiImage,
   },
   {
     name: "Gandhaka Malahara",
+    shopId: "gandhaka-malahara",
     category: "Ointment for skin diseases and fungal infections — athlete's foot, jock itch, ringworm and Sibba.",
     image: gandhakaImage,
   },
   {
     name: "Ashtanga Dhoopa",
+    shopId: "astanga-dhoopa",
     category: "Antimicrobial herbal fumigation, especially for children — purifies the room and helps prevent infections.",
     image: ashtangaImage,
   },
@@ -106,13 +122,6 @@ const productList = [
 
 // shown Z to A in the list
 const products = [...productList].sort((a, b) => b.name.localeCompare(a.name));
-
-// =====================================================
-// PRODUCT URL  (e.g. /products/bananthi-taila)
-// =====================================================
-
-const createProductUrl = (name) =>
-  "/products/" + name.toLowerCase().replace(/\s+/g, "-");
 
 // =====================================================
 // PRODUCT SHOWCASE
@@ -178,8 +187,8 @@ const Product = () => {
           </ul>
 
           {/* ================= PRODUCT IMAGE ================= */}
-          <Link
-            to={createProductUrl(product.name)}
+          <a
+            href={shopProductUrl(product.shopId)}
             className="pshow-figure"
             aria-label={`View ${product.name}`}
           >
@@ -189,7 +198,7 @@ const Product = () => {
               alt={product.name}
               className="pshow-img"
             />
-          </Link>
+          </a>
 
           {/* ================= PRODUCT TEXT ================= */}
           <div
@@ -207,7 +216,7 @@ const Product = () => {
 
             <p className="pshow-desc">{product.category}</p>
 
-            <Link to={createProductUrl(product.name)} className="pshow-btn">
+            <a href={shopProductUrl(product.shopId)} className="pshow-btn">
               Read More
               <span className="pshow-btn-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="14" height="14">
@@ -215,7 +224,7 @@ const Product = () => {
                     strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-            </Link>
+            </a>
 
             <Link to="/products" className="pshow-all">
               Explore All Products

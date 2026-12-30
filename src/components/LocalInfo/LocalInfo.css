@@ -1,0 +1,70 @@
+/* Home page: clinic details + common questions */
+.local-section {
+  padding: 100px 0;
+  background: #f7f4ec;
+  color: #4a4a4a;
+  font-family: "Lexend Deca", "Segoe UI", Arial, sans-serif;
+}
+.local-section *, .local-section *::before, .local-section *::after { box-sizing: border-box; }
+.local-inner { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+.local-header { max-width: 780px; margin: 0 auto 52px; text-align: center; }
+.local-section h2, .local-section h3 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 600;
+  color: #1c2340;
+}
+.local-header h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.2; }
+.local-header p { margin: 18px 0 0; font-size: 16px; font-weight: 300; line-height: 1.8; }
+
+.local-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.local-section h3 { font-size: 26px; line-height: 1.3; }
+
+.local-card { padding: 34px; border-radius: 18px; background: #fff; }
+.local-card address { margin-top: 14px; font-style: normal; font-size: 16px; font-weight: 300; line-height: 1.75; }
+.local-phone { margin: 10px 0 0; }
+.local-phone a { font-size: 20px; font-weight: 500; color: #1f3b2c; text-decoration: none; }
+.local-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 24px; }
+.local-btn {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px;
+  border: 1.5px solid #1f3b2c; border-radius: 999px;
+  background: #1f3b2c; color: #fff; font-size: 15px; text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.local-btn:hover { background: #2a4d39; color: #fff; }
+.local-btn-line { background: transparent; color: #1f3b2c; }
+.local-btn-line:hover { background: #1f3b2c; color: #fff; }
+.local-map { display: block; width: 100%; height: 230px; border: 0; border-radius: 12px; background: #e9e5d9; }
+.local-more, .local-faq-links a {
+  color: #4a7418; font-weight: 500; text-decoration: underline; text-underline-offset: 4px;
+}
+.local-more { display: inline-block; margin-top: 20px; }
+
+.local-faq h3 { margin-bottom: 14px; }
+.local-faq details { border-bottom: 1px solid #ddd6c4; }
+.local-faq summary {
+  position: relative; padding: 20px 40px 20px 0; cursor: pointer; list-style: none;
+  font-size: 17px; font-weight: 500; line-height: 1.45; color: #1c2340;
+}
+.local-faq summary::-webkit-details-marker { display: none; }
+.local-faq summary::after {
+  content: ""; position: absolute; right: 8px; top: 27px; width: 9px; height: 9px;
+  border-right: 2px solid #6fa52a; border-bottom: 2px solid #6fa52a;
+  transform: rotate(45deg); transition: transform .2s;
+}
+.local-faq details[open] summary::after { transform: translateY(5px) rotate(225deg); }
+.local-faq details p { margin: 0 0 20px; padding-right: 24px; font-size: 15.5px; font-weight: 300; line-height: 1.75; }
+.local-faq details .local-faq-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: -8px; }
+.local-section a:focus-visible, .local-faq summary:focus-visible { outline: 3px solid #8cc63f; outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .local-section { padding: 70px 0; }
+  .local-grid { grid-template-columns: 1fr; gap: 44px; }
+}
+@media (max-width: 480px) {
+  .local-card { padding: 24px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .local-btn, .local-faq summary::after { transition: none; }
+}

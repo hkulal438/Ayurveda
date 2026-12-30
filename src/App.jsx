@@ -20,6 +20,7 @@ import Product from "./components/Product/Product";
 import MoreProducts from "./components/MoreProducts/MoreProducts.jsx";
 import Section from "./components/Section/Section";
 import Quality from "./components/Quality/Quality";
+import LocalInfo from "./components/LocalInfo/LocalInfo";
 import Gallery from "./components/Gallery/Gallery";
 import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer/Footer";
@@ -29,13 +30,14 @@ import Footer from "./components/Footer/Footer";
 // Each navigation item now opens its own page.
 // =========================================================
 
-// Home: Hero + Top products + Product range + About + Gallery
+// Home: Hero + Top products + Product range + About + Clinic & questions + Gallery
 const HomePage = () => (
   <>
     <Hero />
     <Product />
     <Section />
     <About />
+    <LocalInfo />
     <Gallery />
   </>
 );
@@ -126,8 +128,8 @@ function App() {
           <Route path="/legacy" element={<LegacyPage />} />
           <Route path="/dr-anchan" element={<DrAnchanPage />} />
           <Route path="/products" element={<ProductsPage />} />
-          {/* individual product links (e.g. /products/manasa) show the products page for now */}
-          <Route path="/products/:slug" element={<ProductsPage />} />
+          {/* old product addresses → products page */}
+          <Route path="/products/:slug" element={<Navigate to="/products" replace />} />
           <Route path="/quality" element={<QualityPage />} />
           <Route path="/contact" element={<ContactPage />} />
           {/* old address used by the Enquire button */}

@@ -100,7 +100,7 @@ const details = [
   {
     icon: "phone",
     title: "Phone",
-    link: { href: "tel:08202555161", label: "0820 255 5161" },
+    link: { href: "tel:08202555461", label: "0820 255 5461" },
     text: "Contact our clinic",
   },
   {

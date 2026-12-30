@@ -280,6 +280,7 @@ const products = [
 ========================================================= */
 
 const SHOW_SOCIAL = false;
+const SHOW_LEGAL = false;
 
 const Footer = () => {
 
@@ -696,10 +697,10 @@ const Footer = () => {
 
 
                 <a
-                  href="tel:08202555161"
+                  href="tel:08202555461"
                   className="contact-link"
                 >
-                  0820 255 5161
+                  0820 255 5461
                 </a>
 
               </div>
@@ -800,6 +801,8 @@ const Footer = () => {
           </p>
 
 
+          {/* Hidden until these pages are written: set SHOW_LEGAL to true and add the real links */}
+          {SHOW_LEGAL && (
           <div className="footer-legal">
 
             <a href="#">
@@ -819,6 +822,7 @@ const Footer = () => {
             </a>
 
           </div>
+          )}
 
         </div>
 
